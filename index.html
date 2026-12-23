@@ -1,0 +1,1115 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>Егор Севрюков — дизайнер и разработчик</title>
+
+  <style>
+    /* ============================================================
+       ШРИФТЫ
+       ============================================================ */
+    @import url("https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@700&display=swap");
+
+    @font-face {
+      font-family: YS;
+      src: url("assets/YSText-Regular.ttf");
+    }
+    @font-face {
+      font-family: YS;
+      src: url("assets/YSText-Bold.ttf");
+      font-weight: 700;
+    }
+    @font-face {
+      font-family: YS;
+      src: url("assets/YSText-Light.ttf");
+      font-weight: 300;
+    }
+    @font-face {
+      font-family: YandexDisplay;
+      src: url("assets/YandexSansDisplay-Bold.ttf") format("truetype");
+      font-weight: 700;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    /* SF Pro Text — только Regular, из архива */
+    @font-face {
+      font-family: SF;
+      src: url("assets/SFProText-Regular.ttf") format("truetype");
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    /* ============================================================
+       ПЕРЕМЕННЫЕ
+       ============================================================ */
+    :root {
+      --bg: #fff;
+      --ink: #171516;
+      --muted: #555254;
+      --panel: #f5f2ec;
+      --panel-2: #faf8f5;
+      --line: #e6e1db;
+      --yellow: #ffc900;
+      --orange: #ff401d;
+      --sf: SF, -apple-system, "SF Pro Text", Arial, sans-serif;
+    }
+
+    /* ============================================================
+       БАЗА
+       ============================================================ */
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: YS, Arial, sans-serif;
+    }
+
+    button, a, input { font: inherit; }
+    a { color: inherit; text-decoration: none; }
+
+    .wrap {
+      width: min(1200px, calc(100% - 52px));
+      margin: auto;
+    }
+
+    /* ============================================================
+       ШАПКА
+       ============================================================ */
+    header {
+      height: 92px;
+      display: flex;
+      align-items: center;
+      gap: 34px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 230px;
+      font-size: 20px;
+      font-weight: 400;
+    }
+
+    .mark {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--orange);
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      flex: none;
+    }
+    .mark img {
+      width: 21px;
+      height: 21px;
+      object-fit: contain;
+    }
+
+    .search {
+      height: 50px;
+      border-radius: 28px;
+      background: var(--panel);
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 0 20px;
+      flex: 1;
+      max-width: 525px;
+      color: #8a8580;
+    }
+    .search span { font-size: 23px; }
+    .search input {
+      border: 0;
+      outline: 0;
+      background: transparent;
+      width: 100%;
+      color: var(--ink);
+      font-size: 15px;
+    }
+
+    .search-icon {
+      width: 22px;
+      height: 22px;
+      display: inline-flex;
+      flex: none;
+    }
+    .search-icon svg {
+      width: 22px;
+      height: 22px;
+      fill: none;
+      stroke: #777;
+      stroke-width: 2.4;
+      stroke-linecap: round;
+    }
+
+    nav {
+      margin-left: auto;
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      font-size: 14px;
+    }
+    nav a {
+      height: 50px;
+      display: flex;
+      align-items: center;
+      position: relative;
+    }
+    nav a.active {
+      font-family: YandexDisplay, YS, sans-serif;
+      font-weight: 700;
+    }
+    nav a.active:after {
+      content: "";
+      position: absolute;
+      bottom: 5px;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: var(--yellow);
+    }
+
+    /* ============================================================
+       HERO
+       ============================================================ */
+    .hero {
+      height: 410px;
+      border-radius: 22px;
+      background: var(--panel);
+      position: relative;
+      overflow: hidden;
+      padding: 26px 34px;
+    }
+
+    .hero-copy {
+      position: relative;
+      z-index: 2;
+      max-width: 570px;
+    }
+
+    /* Бейдж «Привет! 👋» — кодом, без greeting-badge.png */
+    .hello {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      height: 54px;
+      padding: 0 20px 0 22px;
+      margin: 0 0 14px;
+      border-radius: 999px;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      box-shadow: 0 2px 8px rgba(23, 21, 22, 0.06);
+    }
+
+    .hello-text {
+      font-family: YandexDisplay, YS, sans-serif;
+      font-size: 22px;
+      line-height: 1;
+      font-weight: 700;
+      letter-spacing: -0.4px;
+      color: var(--ink);
+    }
+
+    .hello-hand {
+      display: block;
+      width: 26px;
+      height: 26px;
+      object-fit: contain;
+      flex: none;
+    }
+
+    h1 {
+      font-family: YandexDisplay, YS, sans-serif;
+      font-size: 46px;
+      line-height: 1.08;
+      margin: 0 0 4px;
+      font-weight: 700;
+      letter-spacing: -1.1px;
+    }
+
+    .role {
+      font-family: var(--sf);
+      font-size: 36px;
+      line-height: 1.08;
+      color: var(--muted);
+      font-weight: 400;
+      letter-spacing: -0.6px;
+    }
+    .intro {
+      font-family: var(--sf);
+      font-size: 20px;
+      line-height: 1.36;
+      color: var(--muted);
+      margin: 18px 0 25px;
+      font-weight: 400;
+    }
+
+    .actions {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+    }
+
+    .btn {
+      font-family: var(--sf);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      padding: 15px 29px;
+      border-radius: 30px;
+      border: 2px solid var(--line);
+      font-size: 16px;
+      cursor: pointer;
+      transition: transform 0.2s, filter 0.2s;
+    }
+    .btn:hover {
+      transform: translateY(-2px);
+      filter: brightness(0.98);
+    }
+    .btn.yellow {
+      background: var(--yellow);
+      border-color: var(--yellow);
+      color: #171516;
+    }
+    .btn.orange {
+      background: var(--orange);
+      border-color: var(--orange);
+      color: white;
+    }
+    .btn svg,
+    .all svg {
+      width: 19px;
+      height: 19px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .hero-art {
+      position: absolute;
+      width: 535px;
+      height: 360px;
+      object-fit: contain;
+      object-position: center;
+      right: 0;
+      top: 8px;
+      border-radius: 0;
+      mix-blend-mode: normal;
+    }
+
+    /* ============================================================
+       ПРОЕКТЫ
+       ============================================================ */
+    .projects { padding-top: 32px; }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    h2 {
+      font-family: YandexDisplay, YS, sans-serif;
+      font-size: 40px;
+      line-height: 1.1;
+      margin: 0;
+      font-weight: 700;
+      letter-spacing: -1px;
+    }
+
+    .all { font-size: 17px; }
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      align-items: stretch;
+    }
+
+    .project-card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 26px 24px 22px;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      overflow: hidden;
+      transition: box-shadow 0.25s ease, transform 0.25s ease, border-color 0.25s ease;
+    }
+    .project-card:hover {
+      box-shadow: 0 10px 30px rgba(23, 21, 22, 0.08);
+      border-color: #d9d3cb;
+      transform: translateY(-2px);
+    }
+
+    .project-top {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 12px;
+    }
+
+    .project-logo {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      object-fit: contain;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      flex: none;
+      padding: 6px;
+    }
+
+    .project-title {
+      font-family: YandexDisplay, YS, sans-serif;
+      font-size: 22px;
+      line-height: 1.1;
+      font-weight: 700;
+      letter-spacing: -0.4px;
+      margin: 0;
+    }
+
+    .project-desc {
+      font-family: var(--sf);
+      font-size: 15px;
+      line-height: 1.45;
+      color: var(--muted);
+      margin: 0 0 16px;
+    }
+
+    .project-shots {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: auto;
+    }
+
+    .shot {
+      position: relative;
+      display: block;
+      border-radius: 14px;
+      overflow: hidden;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      cursor: zoom-in;
+      padding: 0;
+      margin: 0;
+      transition: box-shadow 0.25s ease, transform 0.25s ease, border-color 0.25s ease;
+    }
+    .shot:hover {
+      box-shadow: 0 8px 20px rgba(23, 21, 22, 0.12);
+      border-color: #d9d3cb;
+      transform: translateY(-1px);
+    }
+    .shot img {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+    .shot:hover img {
+      transform: scale(1.03);
+    }
+    .shot::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(23, 21, 22, 0);
+      transition: background 0.25s ease;
+    }
+    .shot:hover::after {
+      background: rgba(23, 21, 22, 0.06);
+    }
+
+    .shot-zoom {
+      position: absolute;
+      right: 8px;
+      top: 8px;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.92);
+      display: grid;
+      place-items: center;
+      opacity: 0;
+      transform: scale(0.8);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      pointer-events: none;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+    }
+    .shot:hover .shot-zoom {
+      opacity: 1;
+      transform: scale(1);
+    }
+    .shot-zoom svg {
+      width: 14px;
+      height: 14px;
+      fill: none;
+      stroke: var(--ink);
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .project-shots--empty {
+      display: block;
+      min-height: 1px;
+    }
+
+    /* ============================================================
+       ЛАЙТБОКС
+       ============================================================ */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      background: rgba(23, 21, 22, 0.86);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 40px;
+      opacity: 0;
+      transition: opacity 0.22s ease;
+    }
+    .lightbox.open {
+      display: flex;
+      opacity: 1;
+    }
+    .lightbox img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      border-radius: 14px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+      transform: scale(0.97);
+      transition: transform 0.22s ease;
+    }
+    .lightbox.open img {
+      transform: scale(1);
+    }
+
+    .lb-btn {
+      position: absolute;
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      border: 0;
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+    .lb-btn:hover { background: rgba(255, 255, 255, 0.28); }
+    .lb-btn svg {
+      width: 22px;
+      height: 22px;
+      fill: none;
+      stroke: #fff;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .lb-close { top: 22px; right: 22px; }
+    .lb-prev { left: 22px; top: 50%; transform: translateY(-50%); }
+    .lb-next { right: 22px; top: 50%; transform: translateY(-50%); }
+    .lb-btn.hidden { display: none; }
+
+    /* ============================================================
+       ОБО МНЕ
+       ============================================================ */
+    .about {
+      margin-top: 12px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 34px 36px;
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 48px;
+      align-items: start;
+    }
+
+    .about-person {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .about-avatar {
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      object-fit: cover;
+      background: var(--bg);
+      border: 4px solid var(--bg);
+      box-shadow: 0 0 0 1px var(--line);
+      display: block;
+      margin-bottom: 18px;
+    }
+
+    .about-name {
+      font-family: YandexDisplay, YS, sans-serif;
+      font-size: 24px;
+      line-height: 1.1;
+      font-weight: 700;
+      letter-spacing: -0.4px;
+      margin: 0 0 6px;
+    }
+
+    .about-role {
+      font-family: var(--sf);
+      font-size: 16px;
+      line-height: 1.25;
+      color: var(--muted);
+      font-weight: 400;
+      margin: 0;
+    }
+
+    .about-text {
+      font-family: YS, Arial, sans-serif;
+      font-size: 17px;
+      line-height: 1.55;
+      color: var(--ink);
+      max-width: 720px;
+    }
+    .about-text p { margin: 0 0 14px; }
+    .about-text p:last-child { margin-bottom: 0; }
+    .about-text strong {
+      font-family: YandexDisplay, YS, sans-serif;
+      font-weight: 700;
+    }
+
+    /* ============================================================
+       КОНТАКТЫ
+       ============================================================ */
+    .contact {
+      margin: 27px 3px 18px;
+      background: var(--panel);
+      border-radius: 30px;
+      min-height: 236px;
+      display: grid;
+      grid-template-columns: 1.05fr 1fr 0.65fr;
+      align-items: center;
+      padding: 25px 32px;
+      overflow: hidden;
+    }
+    .contact h2 {
+      font-size: 39px;
+      line-height: 0.98;
+      margin-bottom: 12px;
+    }
+    .contact p {
+      font-size: 18px;
+      color: var(--muted);
+      line-height: 1.25;
+      margin: 0 0 12px;
+    }
+    .contact .btn { padding: 12px 24px; }
+
+    .contact-art {
+      width: 100%;
+      max-height: 210px;
+      object-fit: contain;
+      mix-blend-mode: normal;
+    }
+
+    .links {
+      font-family: var(--sf);
+      border-left: 2px solid var(--line);
+      padding-left: 60px;
+      display: flex;
+      flex-direction: column;
+      gap: 17px;
+      font-size: 16px;
+      font-weight: 400;
+      white-space: nowrap;
+    }
+    .links a {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .links b {
+      font-size: 22px;
+      width: 28px;
+      text-align: center;
+      font-weight: 400;
+    }
+    .links b svg {
+      width: 25px;
+      height: 25px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .links b .social-icon {
+      display: block;
+      width: 25px;
+      height: 25px;
+      object-fit: contain;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+      padding: 6px 0 24px;
+    }
+
+    /* ============================================================
+       АДАПТИВ
+       ============================================================ */
+    @media (max-width: 900px) {
+      header { gap: 16px; }
+      .brand { min-width: auto; }
+      .search { max-width: none; }
+      nav { gap: 16px; }
+      .hero-art { right: -95px; opacity: 0.72; }
+      .hero-copy { max-width: 530px; }
+
+      .project-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .about {
+        grid-template-columns: 1fr;
+        gap: 28px;
+        padding: 28px;
+      }
+      .about-avatar { width: 132px; height: 132px; }
+
+      .contact {
+        grid-template-columns: 1fr 1fr;
+        position: relative;
+      }
+      .links {
+        grid-column: 1 / -1;
+        border-left: 0;
+        border-top: 1px solid var(--line);
+        padding: 18px 0 0;
+        flex-direction: row;
+        justify-content: space-around;
+      }
+      .contact-art {
+        position: absolute;
+        right: 28%;
+        width: 38%;
+        opacity: 0.4;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .wrap { width: calc(100% - 28px); }
+      header {
+        height: auto;
+        min-height: 76px;
+        flex-wrap: wrap;
+        padding: 14px 0;
+        gap: 12px;
+      }
+      .brand { font-size: 18px; }
+      .mark { width: 36px; height: 36px; }
+      .search {
+        order: 3;
+        flex-basis: 100%;
+        height: 44px;
+      }
+      nav { gap: 13px; font-size: 12px; }
+      nav a { height: 34px; }
+
+      .hero {
+        height: auto;
+        min-height: 500px;
+        padding: 20px 22px;
+      }
+      .hero-copy { max-width: 100%; }
+      h1 { font-size: 36px; }
+      .role { font-size: 27px; }
+      .intro { font-size: 17px; }
+      .hero-art {
+        width: 100%;
+        height: 235px;
+        right: -8px;
+        top: auto;
+        bottom: -10px;
+        opacity: 1;
+      }
+      .hello {
+        height: 46px;
+        padding: 0 16px 0 18px;
+        margin-bottom: 12px;
+      }
+      .hello-text { font-size: 18px; }
+      .hello-hand { width: 22px; height: 22px; }
+      .btn { font-size: 14px; padding: 12px 18px; }
+
+      .projects { padding-top: 26px; }
+      h2 { font-size: 31px; }
+      .section-head { align-items: flex-end; }
+      .all { font-size: 14px; }
+
+      .project-grid {
+        grid-template-columns: 1fr;
+      }
+      .project-card { padding: 22px 20px; }
+
+      .about {
+        margin-top: 16px;
+        padding: 22px 20px;
+      }
+      .about-avatar { width: 112px; height: 112px; }
+      .about-name { font-size: 21px; }
+      .about-role { font-size: 15px; }
+      .about-text { font-size: 16px; line-height: 1.5; }
+
+      .contact {
+        margin-top: 20px;
+        padding: 24px 20px;
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+      .contact h2 { font-size: 33px; }
+      .contact-art {
+        position: static;
+        width: 100%;
+        height: 150px;
+        opacity: 1;
+        order: 2;
+        object-fit: contain;
+      }
+      .links {
+        order: 3;
+        flex-direction: column;
+        gap: 12px;
+        padding-top: 16px;
+      }
+      .contact .btn { padding: 12px 20px; }
+
+      .lightbox { padding: 20px; }
+      .lb-close { top: 12px; right: 12px; }
+      .lb-prev { left: 10px; }
+      .lb-next { right: 10px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="#top">
+        <span class="mark"><img src="assets/logo-e-white.png" alt=""></span>
+        <span>sevryukov</span>
+      </a>
+
+      <label class="search">
+        <span class="search-icon">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="10.8" cy="10.8" r="6.6"/>
+            <path d="m16 16 4.5 4.5"/>
+          </svg>
+        </span>
+        <input id="search" type="search" placeholder="Найти в портфолио..." aria-label="Найти в портфолио">
+      </label>
+
+      <nav>
+        <a class="active" href="#projects">Проекты</a>
+        <a href="#about-person">Обо мне</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+    </header>
+
+    <main id="top">
+      <!-- HERO -->
+      <section class="hero" id="about">
+        <div class="hero-copy">
+          <div class="hello">
+            <span class="hello-text">Привет!</span>
+            <img class="hello-hand" src="assets/wave-hand.png" alt="👋">
+          </div>
+          <h1>Егор Севрюков</h1>
+          <div class="role">Дизайнер и разработчик<br>из Белгородской области</div>
+          <p class="intro">
+            Создаю удобные и красивые цифровые продукты.<br>
+            Интересуюсь дизайном, разработкой и технологиями.
+          </p>
+          <div class="actions">
+            <a class="btn yellow" href="#projects">
+              Смотреть проекты
+              <svg viewBox="0 0 24 24"><path d="M5 12h13m-6-6 6 6-6 6"/></svg>
+            </a>
+            <a class="btn" href="#contacts">Обо мне</a>
+          </div>
+        </div>
+        <img class="hero-art" src="assets/laptop.png" alt="Ноутбук с фирменным знаком на жёлтом фоне">
+      </section>
+
+      <!-- ПРОЕКТЫ -->
+      <section class="projects" id="projects">
+        <div class="section-head">
+          <h2>Мои проекты</h2>
+          <a class="all" href="#projects">
+            Все проекты&nbsp;
+            <svg viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg>
+          </a>
+        </div>
+
+        <div class="project-grid" id="projectGrid">
+
+          <!-- Leaf -->
+          <article class="project-card" data-search="leaf leaf player музыкальный плеер музыка desktop мобайл веб">
+            <div class="project-top">
+              <img class="project-logo" src="assets/Leaf.png" alt="Логотип Leaf">
+              <h3 class="project-title">Leaf (Leaf Player)</h3>
+            </div>
+            <p class="project-desc">
+              Музыкальный плеер, который работает везде: на компьютере, в телефоне и прямо в браузере.
+              Включил, выбрал любимый трек — и всё играет.
+            </p>
+            <div class="project-shots">
+              <button class="shot" type="button" data-lightbox="leaf" data-src="assets/leaf/leaf1.png" aria-label="Открыть скриншот Leaf Player 1">
+                <img src="assets/leaf/leaf1.png" alt="Скриншот Leaf Player — экран 1">
+                <span class="shot-zoom">
+                  <svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.6"/><path d="m16 16 4.5 4.5"/></svg>
+                </span>
+              </button>
+              <button class="shot" type="button" data-lightbox="leaf" data-src="assets/leaf/leaf2.png" aria-label="Открыть скриншот Leaf Player 2">
+                <img src="assets/leaf/leaf2.png" alt="Скриншот Leaf Player — экран 2">
+                <span class="shot-zoom">
+                  <svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.6"/><path d="m16 16 4.5 4.5"/></svg>
+                </span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Beyond -->
+          <article class="project-card" data-search="beyond beyond browser браузер windows go нативный">
+            <div class="project-top">
+              <img class="project-logo" src="assets/Beyond.png" alt="Логотип Beyond">
+              <h3 class="project-title">Beyond (Beyond Browser)</h3>
+            </div>
+            <p class="project-desc">
+              Нативный веб-браузер для Windows, написанный на языке Go. Быстрый, лёгкий и без лишнего —
+              открыл и пошёл.
+            </p>
+            <div class="project-shots">
+              <button class="shot" type="button" data-lightbox="beyond" data-src="assets/bnd/bnd1.png" aria-label="Открыть скриншот Beyond Browser 1">
+                <img src="assets/bnd/bnd1.png" alt="Скриншот Beyond Browser — экран 1">
+                <span class="shot-zoom">
+                  <svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.6"/><path d="m16 16 4.5 4.5"/></svg>
+                </span>
+              </button>
+              <button class="shot" type="button" data-lightbox="beyond" data-src="assets/bnd/bnd2.png" aria-label="Открыть скриншот Beyond Browser 2">
+                <img src="assets/bnd/bnd2.png" alt="Скриншот Beyond Browser — экран 2">
+                <span class="shot-zoom">
+                  <svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.6"/><path d="m16 16 4.5 4.5"/></svg>
+                </span>
+              </button>
+            </div>
+          </article>
+
+          <!-- ThreadLine -->
+          <article class="project-card" data-search="threadline git файловая система временная шкала">
+            <div class="project-top">
+              <img class="project-logo" src="assets/Beyond.png" alt="Логотип ThreadLine">
+              <h3 class="project-title">ThreadLine</h3>
+            </div>
+            <p class="project-desc">
+              Проект про то, как устроены файловая система и Git. Показывает изменения на временной
+              шкале — что, когда и в каком порядке произошло.
+            </p>
+            <!-- Скриншоты для ThreadLine добавим позже:
+            <div class="project-shots">
+              <button class="shot" type="button" data-lightbox="threadline" data-src="assets/threadline/threadline1.png" aria-label="Открыть скриншот ThreadLine 1">
+                <img src="assets/threadline/threadline1.png" alt="Скриншот ThreadLine — экран 1">
+                <span class="shot-zoom">
+                  <svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.6"/><path d="m16 16 4.5 4.5"/></svg>
+                </span>
+              </button>
+              <button class="shot" type="button" data-lightbox="threadline" data-src="assets/threadline/threadline2.png" aria-label="Открыть скриншот ThreadLine 2">
+                <img src="assets/threadline/threadline2.png" alt="Скриншот ThreadLine — экран 2">
+                <span class="shot-zoom">
+                  <svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.6"/><path d="m16 16 4.5 4.5"/></svg>
+                </span>
+              </button>
+            </div>
+            -->
+            <div class="project-shots project-shots--empty"></div>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- ОБО МНЕ -->
+      <section class="about" id="about-person">
+        <div class="about-person">
+          <img class="about-avatar" src="assets/avatar.jpg" alt="Фото Егора Севрюкова">
+          <div class="about-name">Егор Севрюков</div>
+          <p class="about-role">Дизайнер и Разработчик</p>
+        </div>
+
+        <div class="about-text">
+          <p>
+            <strong>Привет!</strong> Меня зовут Егор, я дизайнер и разработчик из Белгородской области.
+            Делаю интерфейсы, сайты и прочие продукты, от идеи и прототипа до вёрстки и запуска.
+          </p>
+          <p>
+            Люблю аккуратность и простоту в дизайне, быстрые интерфейсы. В работе совмещаю дизайн и код, поэтому
+            макет превращается в красивый рабочий продукт.
+          </p>
+          <p>
+            Интересуюсь типографикой, фронтендом, новыми технологиями.
+            Открыт к проектам и сотрудничеству!
+          </p>
+        </div>
+      </section>
+
+      <!-- КОНТАКТЫ -->
+      <section class="contact" id="contacts">
+        <div>
+          <h2>Давайте<br>сотрудничать!</h2>
+          <p>Буду рад обсудить ваш проект<br>и поделиться идеями.</p>
+          <a class="btn orange" href="mailto:svvr302@gmail.com">
+            Написать мне&nbsp;
+            <svg viewBox="0 0 24 24"><path d="M5 12h13m-6-6 6 6-6 6"/></svg>
+          </a>
+        </div>
+
+        <img class="contact-art" src="assets/cat.png" alt="Кот с жёлтым ноутбуком">
+
+        <div class="links">
+          <a href="mailto:svvr302@gmail.com">
+            <b>
+              <svg viewBox="0 0 24 24">
+                <rect x="2" y="4" width="20" height="16" rx="2"/>
+                <path d="m3 6 9 7 9-7"/>
+              </svg>
+            </b>
+            svvr302@gmail.com
+          </a>
+
+          <a href="https://t.me/yandexclicker" target="_blank" rel="noreferrer">
+            <b><img class="social-icon" src="assets/telegram.png" alt=""></b>
+            @yandexclicker
+          </a>
+
+          <a href="https://github.com/ma1n1337" target="_blank" rel="noreferrer">
+            <b><img class="social-icon" src="assets/github.png" alt=""></b>
+            @ma1n1337
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <footer>© Егор Севрюков</footer>
+  </div>
+
+  <!-- ЛАЙТБОКС -->
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button class="lb-btn lb-close" type="button" aria-label="Закрыть">
+      <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+    <button class="lb-btn lb-prev" type="button" aria-label="Предыдущий скриншот">
+      <svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>
+    </button>
+    <button class="lb-btn lb-next" type="button" aria-label="Следующий скриншот">
+      <svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>
+    </button>
+    <img id="lightboxImg" src="" alt="">
+  </div>
+
+  <script>
+    /* Поиск */
+    document.getElementById('search').addEventListener('input', (e) => {
+      const q = e.target.value.trim().toLowerCase();
+      document.querySelectorAll('[data-search]').forEach((card) => {
+        card.style.opacity = !q || card.dataset.search.includes(q) ? '1' : '.22';
+      });
+    });
+
+    /* Лайтбокс */
+    (function () {
+      const lb = document.getElementById('lightbox');
+      const lbImg = document.getElementById('lightboxImg');
+      const btnPrev = lb.querySelector('.lb-prev');
+      const btnNext = lb.querySelector('.lb-next');
+      const btnClose = lb.querySelector('.lb-close');
+
+      let group = [];
+      let index = 0;
+
+      function show(i) {
+        index = (i + group.length) % group.length;
+        lbImg.src = group[index];
+        const multiple = group.length > 1;
+        btnPrev.classList.toggle('hidden', !multiple);
+        btnNext.classList.toggle('hidden', !multiple);
+      }
+
+      function open(groupName, src) {
+        group = Array.from(
+          document.querySelectorAll(`[data-lightbox="${groupName}"]`)
+        ).map((el) => el.dataset.src);
+
+        const start = group.indexOf(src);
+        show(start >= 0 ? start : 0);
+        lb.classList.add('open');
+        lb.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function close() {
+        lb.classList.remove('open');
+        lb.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+      }
+
+      document.querySelectorAll('.shot').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          open(btn.dataset.lightbox, btn.dataset.src);
+        });
+      });
+
+      btnClose.addEventListener('click', close);
+      lb.addEventListener('click', (e) => {
+        if (e.target === lb) close();
+      });
+
+      btnPrev.addEventListener('click', (e) => {
+        e.stopPropagation();
+        show(index - 1);
+      });
+      btnNext.addEventListener('click', (e) => {
+        e.stopPropagation();
+        show(index + 1);
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (!lb.classList.contains('open')) return;
+        if (e.key === 'Escape') close();
+        if (e.key === 'ArrowLeft') show(index - 1);
+        if (e.key === 'ArrowRight') show(index + 1);
+      });
+    })();
+  </script>
+</body>
+</html>
